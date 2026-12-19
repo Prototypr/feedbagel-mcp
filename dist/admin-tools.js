@@ -36,6 +36,13 @@ export const ADMIN_TOOLS = [
         handler: (_, c) => c.request("GET", "/api/v1/admin/poller"),
     },
     {
+        name: "admin_db_status",
+        description: "Postgres health: vacuums running now (table, phase, table-scan progress, index passes, elapsed), the 12 largest tables with dead-row percentage and last autovacuum, client queries running over 30s, connections, cache hit ratio and the autovacuum cost settings. A long autovacuum on entry_embeddings is what saturates the API box's disk.",
+        scope: "read",
+        inputSchema: z.object({}),
+        handler: (_, c) => c.request("GET", "/api/v1/admin/db"),
+    },
+    {
         name: "admin_proxy_status",
         description: "Floxy proxy account as last checked by the hourly plan guard: balance, every active plan with GB left and expiry, warnings, automatic spend this month, the feeds allowed to use the residential fallback, and last runs of the poller's scheduled jobs.",
         scope: "read",

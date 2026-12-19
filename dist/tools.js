@@ -144,6 +144,24 @@ export const TOOLS = [
         },
     },
     {
+        name: "list_igaming_news",
+        description: "List slots, casino and gambling industry news, newest first. These entries are kept out of list_entries and search, so this is the only way to reach them. Use topic='slots' for slot releases, studios and jackpots; topic='all' for the whole section. Needs a Pro plan.",
+        scope: "read",
+        inputSchema: z.object({
+            topic: z.enum(["all", "slots"]).default("all"),
+            query: z.string().max(200).optional().describe("Keyword search inside the section"),
+            days: z.number().int().min(1).max(365).default(30).describe("How far back to look"),
+            page: z.number().int().min(1).default(1),
+            per_page: z.number().int().min(1).max(100).default(20),
+        }),
+        handler: ({ query, ...rest }, c) => {
+            const qs = new URLSearchParams(Object.entries(rest).map(([k, v]) => [k, String(v)]));
+            if (query)
+                qs.set("q", query);
+            return c.request("GET", `/api/v1/sections/igaming/entries?${qs}`);
+        },
+    },
+    {
         name: "get_entry",
         description: "Fetch a single entry by numeric id.",
         scope: "read",

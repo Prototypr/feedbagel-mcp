@@ -33,13 +33,14 @@ Or run via `npx feedbagel-mcp` without installing.
 
 ## Tools
 
-17 tools across discovery, follows, webhooks, and entry reads.
+18 tools across discovery, follows, webhooks, and entry reads.
 
 **Discovery (read)**
 - `search_feeds` — keyword search across the catalog
 - `search_feeds_by_url` — find feeds at a given host
 - `get_host_metadata` — title, favicon, and feed list for a host
 - `list_entries` — recent entries, paginated
+- `list_igaming_news` — slots and gambling industry news (not included in `list_entries`; needs a Pro plan)
 - `get_entry`, `get_entry_by_slug` — fetch a single entry
 
 **Follows (write)**
