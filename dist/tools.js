@@ -124,6 +124,42 @@ export const TOOLS = [
         handler: ({ host }, c) => c.request("GET", `/api/v1/host/${encodeURIComponent(host)}/metadata`),
     },
     {
+        name: "get_site_record",
+        description: "Who is behind a site, as far as FeedBagel can tell: history before 2022 under the same name, named and long-time writers, links and lists. Evidence in the site's favour only; person_led is true or null (null covers sites we couldn't place). 404 when the site hasn't been checked.",
+        scope: "read",
+        inputSchema: z.object({
+            host: z.string().min(1).max(200).describe("Host domain, e.g. kottke.org"),
+        }),
+        handler: ({ host }, c) => c.request("GET", `/api/v1/host/${encodeURIComponent(host)}/record`),
+    },
+    {
+        name: "list_long_time_writers",
+        description: "People with a long publishing record in FeedBagel's feeds (25+ articles under their own name, in 6+ months over a year or more, still writing), longest record first.",
+        scope: "read",
+        inputSchema: z.object({
+            featured: z.boolean().default(false).describe("Only the writers featured on /authors"),
+            page: z.number().int().min(1).default(1),
+            per_page: z.number().int().min(1).max(100).default(50),
+        }),
+        handler: ({ featured, page, per_page }, c) => {
+            const qs = new URLSearchParams({
+                featured: featured ? "1" : "0",
+                page: String(page),
+                per_page: String(per_page),
+            }).toString();
+            return c.request("GET", `/api/v1/writers?${qs}`);
+        },
+    },
+    {
+        name: "get_writer_record",
+        description: "One writer's publishing record, with every month they published in. The slug is the one in their FeedBagel author page URL (/author/<slug>).",
+        scope: "read",
+        inputSchema: z.object({
+            slug: z.string().min(1).max(200),
+        }),
+        handler: ({ slug }, c) => c.request("GET", `/api/v1/writer/${encodeURIComponent(slug)}`),
+    },
+    {
         name: "list_entries",
         description: "List recent entries across all feeds, paginated. Use sort_by='published' (default) for newest first.",
         scope: "read",
