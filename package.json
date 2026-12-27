@@ -1,9 +1,15 @@
 {
   "name": "feedbagel-mcp",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "mcpName": "io.github.Prototypr/feedbagel",
   "description": "MCP server that exposes the feedbagel API to agents",
-  "keywords": ["mcp", "model-context-protocol", "feedbagel", "rss", "agent"],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "feedbagel",
+    "rss",
+    "agent"
+  ],
   "homepage": "https://feedbagel.com/docs#mcp",
   "repository": {
     "type": "git",
@@ -15,7 +21,9 @@
   "bin": {
     "feedbagel-mcp": "dist/index.js"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
