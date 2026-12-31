@@ -125,7 +125,7 @@ export const TOOLS = [
     },
     {
         name: "get_site_record",
-        description: "Who is behind a site, as far as FeedBagel can tell: history before 2022 under the same name, named and long-time writers, links and lists. Evidence in the site's favour only; person_led is true or null (null covers sites we couldn't place). 404 when the site hasn't been checked.",
+        description: "Who is behind a site, as far as FeedBagel can tell: history before 2022 under the same name, named and long-time writers, links and lists. Evidence in the site's favour only, apart from unverified_writers (writers whose bylines look invented, empty otherwise); person_led is true or null (null covers sites we couldn't place). originals counts stories where the site had the likely original, with up to five recent ones. 404 when the site hasn't been checked.",
         scope: "read",
         inputSchema: z.object({
             host: z.string().min(1).max(200).describe("Host domain, e.g. kottke.org"),
@@ -148,6 +148,22 @@ export const TOOLS = [
                 per_page: String(per_page),
             }).toString();
             return c.request("GET", `/api/v1/writers?${qs}`);
+        },
+    },
+    {
+        name: "list_unverified_writers",
+        description: "Writers whose bylines look invented (shared surnames or bio sentences, templated bios, generated-looking photos, author pages that link nowhere else), sorted by site then name. Found automatically, so some will be wrong; reasons are the site's signals. Names and profile links only. Disputes go to https://feedbagel.com/help/feedback.",
+        scope: "read",
+        inputSchema: z.object({
+            page: z.number().int().min(1).default(1),
+            per_page: z.number().int().min(1).max(100).default(50),
+        }),
+        handler: ({ page, per_page }, c) => {
+            const qs = new URLSearchParams({
+                page: String(page),
+                per_page: String(per_page),
+            }).toString();
+            return c.request("GET", `/api/v1/writers/unverified?${qs}`);
         },
     },
     {
@@ -205,6 +221,15 @@ export const TOOLS = [
             entry_id: z.number().int().positive(),
         }),
         handler: ({ entry_id }, c) => c.request("GET", `/api/v1/entry/${entry_id}`),
+    },
+    {
+        name: "find_original",
+        description: "The likely original article behind an entry's story: where it was first published, which other sites link to it, and whether this entry does. The original may be a page FeedBagel doesn't carry (in_feedbagel false). Returns origin: null when there's no confident answer; probability is never above 0.95.",
+        scope: "read",
+        inputSchema: z.object({
+            entry_id: z.number().int().positive(),
+        }),
+        handler: ({ entry_id }, c) => c.request("GET", `/api/v1/entry/${entry_id}/origin`),
     },
     {
         name: "get_entry_by_slug",

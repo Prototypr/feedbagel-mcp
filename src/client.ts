@@ -4,7 +4,7 @@
 // auth, scopes, and rate limits; this client is intentionally dumb.
 
 const DEFAULT_BASE = "https://api.feedbagel.com";
-export const VERSION = "0.1.7";
+export const VERSION = "0.1.8";
 
 export interface ClientOptions {
   apiKey: string;

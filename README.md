@@ -33,7 +33,7 @@ Or run via `npx feedbagel-mcp` without installing.
 
 ## Tools
 
-21 tools across discovery, follows, webhooks, entry reads, and writer and site records.
+23 tools across discovery, follows, webhooks, entry reads, and writer and site records.
 
 **Discovery (read)**
 - `search_feeds` — keyword search across the catalog
@@ -42,9 +42,11 @@ Or run via `npx feedbagel-mcp` without installing.
 - `get_site_record` — who is behind a site, as far as FeedBagel can tell (evidence in its favour only)
 - `list_long_time_writers` — people with a long publishing record in FeedBagel's feeds
 - `get_writer_record` — one writer's record, month by month
+- `list_unverified_writers`: writers whose bylines look invented (found automatically, may be wrong)
 - `list_entries` — recent entries, paginated
 - `list_igaming_news` — slots and gambling industry news (not included in `list_entries`; needs a Pro plan)
 - `get_entry`, `get_entry_by_slug` — fetch a single entry
+- `find_original`: the likely original article behind an entry's story
 
 **Follows (write)**
 - `list_subscriptions` — unified follow + webhook list
